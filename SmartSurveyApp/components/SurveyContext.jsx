@@ -3,11 +3,11 @@ import React, { createContext, useContext, useState } from 'react';
 // --- Student Info ---
 const STUDENT_INFO = {
   name: 'Harshit Pandya',
-  rollNumber: 'CS2024-078',
+  rollNumber: 'SUK250054CE071',
   branch: 'Computer Science & Engineering',
   semester: '5th Semester',
-  college: 'Institute of Technology',
-  subject: 'Mobile Application Development',
+  college: '',
+  subject: 'React Native App',
 };
 
 // --- Initial Surveys ---

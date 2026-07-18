@@ -42,7 +42,7 @@ export default function AppHeader({ title, subtitle, showMenu = true, showBack =
           </TouchableOpacity>
         ) : (
           <View style={styles.avatarBadge}>
-            <Text style={styles.avatarText}>AJ</Text>
+            <Text style={styles.avatarText}>HP</Text>
           </View>
         )}
       </View>

@@ -19,7 +19,7 @@ const QUICK_ACTIONS = [
 ];
 
 export default function DashboardScreen() {
-  const { student, surveys, todaySurveyCount } = useSurvey();
+  const { student, surveys } = useSurvey();
   const router = useRouter();
   const theme = AppColors.dark;
   const recentSurveys = surveys.slice(0, 3);
@@ -34,11 +34,11 @@ export default function DashboardScreen() {
   const formatDate = () =>
     new Date().toLocaleDateString('en-IN', { weekday: 'long', month: 'long', day: 'numeric' });
 
-  const initials = student.name.split(' ').map(n => n[0]).join('').slice(0, 2);
+  const initials = student.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
-      <AppHeader title="Dashboard" subtitle={formatDate()} showMenu />
+      <AppHeader title={student.name} subtitle={formatDate()} showMenu />
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
@@ -46,7 +46,7 @@ export default function DashboardScreen() {
         <View style={[styles.welcomeBanner, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
           <View style={styles.welcomeLeft}>
             <Text style={[styles.greetingText, { color: theme.textMuted }]}>{getGreeting()}</Text>
-            <Text style={[styles.welcomeName, { color: theme.text }]}>{student.name}!</Text>
+            <Text style={[styles.welcomeName, { color: theme.text }]}>{student.name}</Text>
           </View>
           <View style={styles.bigAvatar}>
             <Text style={styles.bigAvatarText}>{initials}</Text>
@@ -59,14 +59,12 @@ export default function DashboardScreen() {
             <Ionicons name="school-outline" size={18} color={AppColors.primary} />
             <Text style={[styles.cardTitle, { color: theme.text }]}>Student Details</Text>
           </View>
-          <View style={styles.detailGrid}>
-            <DetailItem icon="id-card-outline"    label="Roll No."  value={student.rollNumber} />
-            <DetailItem icon="git-branch-outline" label="Branch"    value={student.branch} />
-            <DetailItem icon="layers-outline"     label="Semester"  value={student.semester} />
-            <DetailItem icon="book-outline"       label="Subject"   value={student.subject} />
+          <View style={styles.detailColumn}>
+            <Text style={[styles.detailText, { color: theme.text }]}>Name: {student.name}</Text>
+            <Text style={[styles.detailText, { color: theme.text }]}>Roll No: {student.rollNumber}</Text>
+            <Text style={[styles.detailText, { color: theme.text }]}>Project: {student.subject}</Text>
           </View>
         </View>
-
 
         {/* Quick Actions */}
         <Text style={[styles.sectionTitle, { color: theme.text }]}>Quick Actions</Text>
@@ -113,32 +111,6 @@ export default function DashboardScreen() {
   );
 }
 
-function DetailItem({ icon, label, value }) {
-  const theme = AppColors.dark;
-  return (
-    <View style={styles.detailItem}>
-      <View style={styles.detailRow}>
-        <Ionicons name={icon} size={14} color={AppColors.primary} />
-        <Text style={[styles.detailLabel, { color: theme.textMuted }]}>{label}</Text>
-      </View>
-      <Text style={[styles.detailValue, { color: theme.text }]} numberOfLines={2}>{value}</Text>
-    </View>
-  );
-}
-
-function StatCard({ icon, label, value, color }) {
-  const theme = AppColors.dark;
-  return (
-    <View style={[styles.statCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
-      <View style={[styles.statIcon, { backgroundColor: color + '20' }]}>
-        <Ionicons name={icon} size={18} color={color} />
-      </View>
-      <Text style={[styles.statValue, { color: theme.text }]}>{value}</Text>
-      <Text style={[styles.statLabel, { color: theme.textMuted }]}>{label}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   scrollView: { flex: 1 },
@@ -153,7 +125,6 @@ const styles = StyleSheet.create({
   welcomeLeft: { flex: 1, paddingRight: 12 },
   greetingText: { fontSize: 13, fontWeight: '500', marginBottom: 4 },
   welcomeName: { fontSize: 22, fontWeight: '800', letterSpacing: 0.2 },
-  welcomeSub: { fontSize: 12, marginTop: 4, lineHeight: 16 },
   bigAvatar: {
     width: 72, height: 72, borderRadius: 24,
     backgroundColor: AppColors.primary,
@@ -169,19 +140,8 @@ const styles = StyleSheet.create({
   },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
   cardTitle: { fontSize: 15, fontWeight: '700' },
-  detailGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  detailItem: { width: '47%' },
-  detailRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
-  detailLabel: { fontSize: 11, fontWeight: '500', letterSpacing: 0.3 },
-  detailValue: { fontSize: 13, fontWeight: '600', lineHeight: 18 },
-  statsRow: { flexDirection: 'row', gap: 10, marginBottom: 20 },
-  statCard: {
-    flex: 1, borderRadius: 16, padding: 14, alignItems: 'center', borderWidth: 1,
-    shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, elevation: 2,
-  },
-  statIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-  statValue: { fontSize: 24, fontWeight: '800' },
-  statLabel: { fontSize: 10, fontWeight: '500', textAlign: 'center', marginTop: 2, letterSpacing: 0.3 },
+  detailColumn: { flexDirection: 'column', gap: 8 },
+  detailText: { fontSize: 15, fontWeight: '500' },
   sectionTitle: { fontSize: 16, fontWeight: '800', marginBottom: 12, letterSpacing: 0.2 },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   seeAllBtn: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20 },
